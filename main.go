@@ -4,10 +4,16 @@ import (
 	"log"
 	"os"
 
+	"database/sql"
+
 	"github.com/algacyrjunior/gator/internal/config"
+	"github.com/algacyrjunior/gator/internal/database"
+
+	_ "github.com/lib/pq"
 )
 
 type state struct {
+	db  *database.Queries
 	cfg *config.Config
 }
 
@@ -17,7 +23,14 @@ func main() {
 		log.Fatalf("error reading config: %v", err)
 	}
 
+	db, err := sql.Open("postgres", cfg.DBURL)
+	if err != nil {
+		log.Fatal("error connecting to db: %v", err)
+	}
+	defer db.Close()
+
 	programState := &state{
+		db:  database.New(db),
 		cfg: &cfg,
 	}
 
@@ -25,6 +38,8 @@ func main() {
 		registeredCommands: make(map[string]func(*state, command) error),
 	}
 	cmds.register("login", handlerLogin)
+	cmds.register("register", handlerRegister)
+	cmds.register("reset", handlerReset)
 
 	if len(os.Args) < 2 {
 		log.Fatal("Usage: cli <command> [args...]")
