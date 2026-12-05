@@ -9,6 +9,23 @@ import (
 	"github.com/google/uuid"
 )
 
+func handlerListFeeds(s *state, cmd command) error {
+	feeds, err := s.db.GetFeedsWithUser(context.Background())
+	if err != nil {
+		return fmt.Errorf("couldn't list feeds: %w", err)
+	}
+
+	if len(feeds) == 0 {
+		fmt.Println("No feeds found.")
+		return nil
+	}
+
+	for _, feed := range feeds {
+		fmt.Println(feed)
+	}
+	return nil
+}
+
 func handlerAddFeed(s *state, cmd command) error {
 	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
 	if err != nil {
