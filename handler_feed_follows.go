@@ -9,12 +9,7 @@ import (
 	"github.com/google/uuid"
 )
 
-func handlerListFeedFollows(s *state, cmd command) error {
-	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
-	if err != nil {
-		return fmt.Errorf("couldn't find user: %w", err)
-	}
-
+func handlerListFeedFollows(s *state, cmd command, user database.User) error {
 	feedFollows, err := s.db.GetFeedFollowsForUser(context.Background(), user.ID)
 	if err != nil {
 		return fmt.Errorf("couldn't get feed follows: %w", err)
@@ -33,16 +28,11 @@ func handlerListFeedFollows(s *state, cmd command) error {
 	return nil
 }
 
-func handlerFollow(s *state, cmd command) error {
+func handlerFollow(s *state, cmd command, user database.User) error {
 	if len(cmd.Args) != 1 {
 		return fmt.Errorf("usage: %s <feed_url>", cmd.Name)
 	}
 	feedURL := cmd.Args[0]
-
-	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
-	if err != nil {
-		return fmt.Errorf("couldn't find user: %w", err)
-	}
 
 	feed, err := s.db.GetFeedByURL(context.Background(), feedURL)
 	if err != nil {
@@ -63,7 +53,7 @@ func handlerFollow(s *state, cmd command) error {
 		return fmt.Errorf("couldn't create feed follow: %w", err)
 	}
 
-	printFeedFollow(ffRow.FeedName, ffRow.UserName)
+	printFeedFollow(ffRow.UserName, ffRow.FeedName)
 	return nil
 }
 
