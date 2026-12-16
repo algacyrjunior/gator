@@ -25,7 +25,7 @@ func main() {
 
 	db, err := sql.Open("postgres", cfg.DBURL)
 	if err != nil {
-		log.Fatal("error connecting to db: %v", err)
+		log.Fatalf("error connecting to db: %v", err)
 	}
 	defer db.Close()
 
