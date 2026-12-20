@@ -87,7 +87,6 @@ func parsePublishedAt(publishedAt string) sql.NullTime {
 			return sql.NullTime{Time: parsedTime, Valid: true}
 		}
 	}
-
 	return sql.NullTime{Time: time.Time{}, Valid: false}
 }
 

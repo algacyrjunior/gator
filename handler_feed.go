@@ -75,4 +75,5 @@ func printFeed(feed database.Feed) {
 	fmt.Printf(" * Name: %v\n", feed.Name)
 	fmt.Printf(" * URL: %v\n", feed.Url)
 	fmt.Printf(" * UserID: %v\n", feed.UserID)
+	fmt.Printf(" * LastFetchedAt: %v\n", feed.LastFetchedAt.Time)
 }
