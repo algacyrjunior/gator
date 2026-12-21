@@ -51,7 +51,7 @@ func scrapeFeeds(s *state) {
 
 	for _, item := range feedData.Channel.Item {
 		fmt.Printf("Found post: %s\n", item.Title)
-		post, err := s.db.CreatePost(context.Background(), database.CreatePostParams{
+		_, err := s.db.CreatePost(context.Background(), database.CreatePostParams{
 			ID:          uuid.New(),
 			CreatedAt:   time.Now().UTC(),
 			UpdatedAt:   time.Now().UTC(),
@@ -69,7 +69,6 @@ func scrapeFeeds(s *state) {
 			}
 			continue
 		}
-		log.Printf("Post %s saved to db", post.Title)
 	}
 	log.Printf("Feed %s collected, %v posts found", feed.Name, len(feedData.Channel.Item))
 }
