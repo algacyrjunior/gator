@@ -1,94 +1,74 @@
-# gator
+# Gator
 
-Gator is an RSS feed aggregator CLI.
-Add your favorite feeds and follow them from your terminal.
-
-## Requirements
-
-- Postgres
-- Go
+A multi-user command line tool for aggregating RSS feeds and viewing the posts.
 
 ## Installation
 
-`$ go install`
+Make sure you have the latest [Go toolchain] as well as a local Postgres database.
+
+```sh
+$ go install ...
+```
 
 ## Config
 
-- Create a config file in your home directory, `~/.gatorconfig.json`, with the following content:
+Create a config file in your home directory, `~/.gatorconfig.json`, with the following content:
+
 ```json
 {
-    "db_url": "postgres://postgres:postgres@localhost:5432/gator?sslmode=disable"
+    "db_url": "postgres://username:password@localhost:5432/database?sslmode=disable"
 }
 ```
 
-- Connect to the database server:
-    - Mac: `psql postgres`
-    - Linux: `sudo -u postgres psql`
+>[!WARNING] Replace the values with your database connection string.
 
-You should see a new prompt that looks like this:
-```psql
-postgres=#
-```
-
-- Create a new database. I called mine `gator`:
-```psql
-CREATE DATABASE gator;
-```
-
-- Connect to the new database:
-```psql
-\c gator
-```
-
-You should see a new prompt that looks like this:
-```psql
-gator=#
-```
-
-- Set the postgres database user's password (Linux / WSL only):
-```psql
-ALTER USER postgres WITH PASSWORD 'postgres';
-```
-
-You can type `exit` or `\q` to leave the psql shell.
-
-## DB Migration
+## Migration
 
 Install Goose
-```bash
+```sh
 go install github.com/pressly/goose/v3/cmd/goose@latest
 ```
+
 Run `goose -version` to make sure it's installed correctly.
 
-Change to `sql/schema` directory and run the up migration:
-```bash
-cd sql/schema
-
-# macOS
-goose postgres "postgres://<your_username>:@localhost:5432/gator" up
-
-# Linux
-goose postgres "postgres://postgres:postgres@localhost:5432/gator" up
+From the `sql/schema` directory run:
+```sh
+goose postgres "postgres://username:password@localhost:5432/database?" up
 ```
 
-## Command Examples
+>[!WARNING] Replace the values with your database connection string.
 
-```bash
-gator register <username>
-gator login <username>
-gator users
+## Usage
 
+Register a new user:
+
+```sh
+gator register <name>
+```
+
+Add a feed:
+```sh
 gator addfeed <name> <url>
-gator feeds
-gator follow <feed_url>
-gator unfollow <feed_url>
+```
 
-# Background process that scrapes posts from the followed feeds.
-gator agg <time_between_reqs>
-# <time_between_reqs> expects duration strings.
-# A duration string is a possibly signed sequence of decimal numbers, each with
-# optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m".
-# Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+Start the aggregator:
 
+```sh
+gator agg 30s
+```
+
+View the posts:
+
+```sh
 gator browse [limit]
 ```
+
+There are a few other commands you'll need as well:
+
+- `gator login <name>`: Log in as a registered user
+- `gator users`: List all users
+- `gator feeds`: List all feeds
+- `gator follow <url>`: Follow a feed that already exists in the database
+- `gator unfollow <url>`: Unfollow a feed that already exists in the database
+- `gator following`: List the feeds followed by the logged user
+
