@@ -20,7 +20,7 @@ Create a config file in your home directory, `~/.gatorconfig.json`, with the fol
 }
 ```
 
->[!WARNING] Replace the values with your database connection string.
+> Replace the values with your database connection string.
 
 ## Migration
 
@@ -35,8 +35,6 @@ From the `sql/schema` directory run:
 ```sh
 goose postgres "postgres://username:password@localhost:5432/database?" up
 ```
-
->[!WARNING] Replace the values with your database connection string.
 
 ## Usage
 
