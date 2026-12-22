@@ -7,7 +7,7 @@ A multi-user command line tool for aggregating RSS feeds and viewing the posts.
 Make sure you have the latest [Go toolchain] as well as a local Postgres database.
 
 ```sh
-$ go install ...
+$ go install ./...
 ```
 
 ## Config
